@@ -8,69 +8,71 @@
 
 const CONFIG = {
   // --- Brand basics ---
-  businessName: "Luna & Co.",
-  category: "Cafe & Bakery", // e.g. restaurant, plumber, tutor, freelancer, shop, clinic
-  tagline: "Fresh bakes. Warm vibes. Every day.",
+  businessName: "Apex Home & Auto Care",
+  category: "Trusted Local Specialists", // e.g. restaurant, plumber, tutor, freelancer, shop, clinic
+  tagline: "Fast, reliable service you can book on WhatsApp in 30 seconds.",
   description:
-    "A cozy neighborhood spot serving handcrafted coffee, fresh pastries, and wholesome bites. Drop in, pick up, or order ahead — we make every moment a little sweeter.",
+    "5-star rated local team. Upfront pricing, same-day availability, and friendly experts who treat your home and vehicle like their own.",
 
   // --- Theme (any CSS color works: hex, rgb, hsl, or a named color) ---
-  themeColor: "#7C5C3E",
+  themeColor: "#8B5E3C",
 
   // --- Primary action button (shown in hero and sticky bottom bar) ---
-  primaryActionLabel: "Order on WhatsApp",
+  primaryActionLabel: "Book on WhatsApp",
   whatsappNumber: "15551234567", // International format, no + sign, no spaces
-  whatsappMessage: "Hi! I'd like to place an order.",
+  whatsappMessage: "Hi, I'd like to book a service.",
 
   // --- Contact details ---
-  phoneNumber: "+1 (555) 123-4567",
-  email: "hello@lunaco.example",
-  address: "123 Market Street, Springfield, CA 94000",
-  mapLink: "https://maps.google.com/?q=123+Market+Street+Springfield+CA+94000", // Google Maps link or directions URL
-  workingHours: "Mon–Sat: 7:00 AM – 6:00 PM · Sun: 8:00 AM – 2:00 PM",
+  phoneNumber: "+1 555 123 4567",
+  email: "hello@apexcare.example",
+  address: "123 Main Street, Your City",
+  mapLink: "https://maps.google.com/?q=123+Main+Street+Your+City", // Google Maps link or directions URL
+  workingHours: "Mon–Sat: 8:00 AM – 8:00 PM · Sun: Emergency only",
 
   // --- Services / Menu / Packages / Portfolio ---
   // Use this for anything you offer. "price" is optional (leave "" to hide).
   services: [
     {
-      name: "Signature Coffee",
-      price: "From $4",
-      description: "Single-origin espresso drinks made to order, hot or iced."
+      name: "Standard Visit",
+      price: "$49",
+      description: "A thorough on-site visit for routine home or vehicle care, handled by a vetted local pro."
     },
     {
-      name: "Fresh Pastries",
-      price: "From $3",
-      description: "Buttery croissants, muffins, and seasonal specials baked daily."
+      name: "Deep Clean",
+      price: "$99",
+      description: "Top-to-bottom detailing that leaves your space or car spotless, fresh, and ready to enjoy."
     },
     {
-      name: "Breakfast & Brunch",
-      price: "$10–$16",
-      description: "Hearty bowls, toasties, and wholesome plates to start your day."
+      name: "Emergency Callout",
+      price: "$79",
+      description: "Fast same-day response when you need urgent help. We show up on time and fix it right."
     },
     {
-      name: "Custom Cakes",
-      price: "On request",
-      description: "Made-to-order cakes for birthdays, events, and celebrations."
+      name: "Maintenance Plan",
+      price: "$129",
+      description: "Scheduled upkeep to prevent costly problems and keep everything running smoothly year-round."
     },
     {
-      name: "Catering Trays",
-      price: "From $45",
-      description: "Coffee and pastry spreads for meetings and gatherings."
+      name: "Inspection",
+      price: "$39",
+      description: "A detailed checkup with honest recommendations and clear, upfront pricing before any work begins."
     },
     {
-      name: "Gift Boxes",
-      price: "$25+",
-      description: "Curated treats packaged beautifully for someone special."
+      name: "Premium Package",
+      price: "$199",
+      description: "Our complete care bundle combining deep cleaning, inspection, and priority scheduling for total peace of mind."
     }
   ],
 
   // --- Gallery (optional) ---
   // Add image URLs. Leave the array empty [] to hide this section.
   galleryImages: [
-    "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&q=80&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=800&q=80&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=1200&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=800&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=800&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1556911220-bffba0dcb6e7?w=800&q=80&auto=format&fit=crop"
   ],
 
   // --- Reviews (optional) ---
@@ -78,17 +80,17 @@ const CONFIG = {
   reviews: [
     {
       name: "Sarah M.",
-      text: "The best croissants in town. The coffee is always perfect and the staff are so friendly!",
+      text: "Booked on WhatsApp and got a same-day appointment. The team arrived right on time, explained everything clearly, and the pricing was exactly what they quoted. My place has never looked better!",
       rating: 5
     },
     {
-      name: "James R.",
-      text: "Ordered a custom cake for my daughter's birthday — it was stunning and delicious.",
+      name: "David K.",
+      text: "Super professional and friendly. They handled my car detailing and a few home fixes in one visit, which saved me so much hassle. Honest work, fair prices — I'll definitely be calling them again.",
       rating: 5
     },
     {
-      name: "Priya K.",
-      text: "My go-to morning spot. Cozy atmosphere and everything tastes homemade.",
+      name: "Priya R.",
+      text: "I was nervous about hidden fees, but Apex was completely upfront from the start. The Premium Package was worth every penny. Fast response, great communication, and outstanding results.",
       rating: 5
     }
   ],
@@ -96,9 +98,9 @@ const CONFIG = {
   // --- Social links (optional) ---
   // Leave any value as "" to hide that icon/link.
   socialLinks: {
-    instagram: "https://instagram.com/yourbusiness",
-    facebook: "https://facebook.com/yourbusiness",
-    tiktok: "https://tiktok.com/@yourbusiness",
-    website: "https://yourbusiness.example"
+    instagram: "https://instagram.com/apexhomeauto",
+    facebook: "https://facebook.com/apexhomeauto",
+    tiktok: "",
+    website: ""
   }
 };

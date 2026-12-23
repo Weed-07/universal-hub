@@ -206,7 +206,6 @@
     setText("brandInitial", getInitial(name));
     setText("footerName", name);
     setText("footerCopyName", name);
-    setText("heroCardName", name);
 
     // Title & meta
     document.title = name + (hasValue(cfg.category) ? " | " + safeStr(cfg.category, "") : "");
@@ -230,9 +229,15 @@
     setText("heroTagline", tagline);
     setText("heroDescription", desc);
     setText("heroCategoryText", category);
-    setText("heroCardTag", tagline);
-    setText("heroCardBadge", category);
-    setText("heroCardPillText", "Ready to help");
+
+    // Hero photo from galleryImages[0] (fallback to existing src)
+    var heroPhoto = $("heroPhoto");
+    if (heroPhoto) {
+      var images = Array.isArray(cfg.galleryImages) ? cfg.galleryImages : [];
+      var first = images.find(function (url) { return isSafeHttpUrl(url); });
+      if (first) heroPhoto.src = first;
+      heroPhoto.alt = name + " – " + category;
+    }
 
     // Trust items
     setText("heroHours", hasValue(cfg.workingHours) ? safeStr(cfg.workingHours, "") : "Hours available on request");
@@ -344,7 +349,7 @@
     // Also adjust the hero secondary button label
     var heroSecondary = $("heroSecondaryBtn");
     if (heroSecondary) {
-      heroSecondary.innerHTML = "<span>" + escapeHtml(navLabel === "Menu" ? "See the menu" : navLabel === "Products" ? "Browse products" : "Explore") + "</span>";
+      heroSecondary.innerHTML = "<span>" + escapeHtml(navLabel === "Menu" ? "See the menu" : navLabel === "Products" ? "Browse products" : "View Services") + "</span>";
     }
 
     grid.innerHTML = "";

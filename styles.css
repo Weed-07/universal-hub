@@ -254,6 +254,24 @@ button {
   background: rgba(var(--primary-rgb), 0.04);
 }
 
+/* WhatsApp CTA */
+.btn-whatsapp {
+  background: #25D366;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.28);
+}
+.btn-whatsapp:hover {
+  background: #1fb85a;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.34);
+}
+.btn-whatsapp:focus-visible {
+  outline-color: #25D366;
+}
+.btn-whatsapp .icon {
+  flex-shrink: 0;
+}
+
 .btn-sm {
   padding: 10px 18px;
   font-size: 0.88rem;
@@ -420,6 +438,34 @@ button {
   margin-bottom: 28px;
 }
 
+/* Trust chips */
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+.trust-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(31,26,23,0.03);
+}
+.trust-chip-icon {
+  font-size: 0.9rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
 .hero-trust {
   display: flex;
   flex-direction: column;
@@ -453,122 +499,77 @@ button {
   overflow-wrap: break-word;
 }
 
-/* Hero visual card */
+/* Hero visual (photo) */
 .hero-visual {
-  display: none;
-}
-.hero-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  box-shadow: 0 20px 60px rgba(31, 26, 23, 0.10), 0 2px 8px rgba(31, 26, 23, 0.04);
-  overflow: hidden;
-  max-width: 420px;
-  margin-left: auto;
-  transform: rotate(-1.5deg);
-  transition: transform 0.4s ease;
-}
-.hero-card:hover {
-  transform: rotate(0deg) translateY(-4px);
-}
-.hero-card-top {
-  padding: 16px 20px;
-  background: var(--primary-soft);
-  border-bottom: 1px solid var(--border-light);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.hero-card-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 14px;
-  background: rgba(var(--primary-rgb), 0.12);
-  color: var(--primary);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  border-radius: 999px;
-}
-.hero-card-dots {
-  display: flex;
-  gap: 6px;
-}
-.hero-card-dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #ddd3c9;
-}
-.hero-card-dots span:nth-child(1) { background: #e8b9a8; }
-.hero-card-dots span:nth-child(2) { background: #ecd9a6; }
-.hero-card-dots span:nth-child(3) { background: #b9d9be; }
-
-.hero-card-body {
-  padding: 36px 32px 32px;
-  text-align: center;
-}
-.hero-card-icon {
-  width: 76px;
-  height: 76px;
-  margin: 0 auto 20px;
-  border-radius: 22px;
-  background: linear-gradient(180deg, var(--primary-soft) 0%, #f0e8e0 100%);
-  color: var(--primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.hero-card-name {
-  font-family: var(--font-display);
-  font-size: 1.7rem;
-  line-height: 1.2;
-  color: var(--text);
-  margin-bottom: 8px;
-}
-.hero-card-tag {
-  font-size: 0.92rem;
-  color: var(--text-muted);
-  margin-bottom: 24px;
-}
-.hero-card-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 24px;
-  padding: 0 10px;
-}
-.hcl {
   display: block;
-  height: 8px;
-  background: #efe9e3;
-  border-radius: 99px;
+  margin-top: 8px;
+}
+.hero-photo-card {
+  position: relative;
+  max-width: 560px;
   margin-inline: auto;
 }
-.hcl-1 { width: 100%; }
-.hcl-2 { width: 78%; }
-.hcl-3 { width: 56%; }
-
-.hero-card-pill {
+.hero-photo-frame {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #e9e2db;
+  box-shadow: 0 20px 60px rgba(31, 26, 23, 0.14), 0 4px 12px rgba(31, 26, 23, 0.06);
+  border: 4px solid #fff;
+  transform: rotate(-1.2deg);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.hero-photo-frame:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 26px 70px rgba(31, 26, 23, 0.16), 0 6px 16px rgba(31, 26, 23, 0.08);
+}
+.hero-photo {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.92) brightness(0.98) contrast(1.02);
+}
+.hero-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(31,26,23,0.02) 0%, rgba(31,26,23,0.08) 55%, rgba(31,26,23,0.28) 100%);
+  pointer-events: none;
+}
+.hero-float-badge {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 18px;
-  background: #f3faf5;
-  color: #3d7a56;
-  font-size: 0.82rem;
-  font-weight: 700;
-  border-radius: 999px;
-  border: 1px solid #dceee3;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(31, 26, 23, 0.16);
+  color: var(--text);
+  z-index: 2;
+  max-width: calc(100% - 36px);
 }
-.pill-dot {
-  width: 8px;
-  height: 8px;
-  background: #5cb07a;
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px rgba(92, 176, 122, 0.18);
+.hero-float-stars {
+  color: #E0A23A;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.hero-float-text {
+  font-size: 0.86rem;
+  line-height: 1.3;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.hero-float-text strong {
+  color: var(--text);
+  font-weight: 800;
 }
 
 .scroll-hint {
@@ -1302,6 +1303,15 @@ button {
   }
   .hero-visual {
     display: block;
+    margin-top: 0;
+  }
+  .hero-photo {
+    height: 480px;
+  }
+  .hero-photo-card {
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: 0;
   }
   .scroll-hint {
     position: absolute;
@@ -1401,6 +1411,28 @@ button {
   }
   .hero-actions .btn {
     justify-content: center;
+  }
+  .hero-chips {
+    gap: 8px;
+  }
+  .trust-chip {
+    padding: 9px 12px;
+    font-size: 0.8rem;
+  }
+  .hero-photo {
+    height: 260px;
+  }
+  .hero-float-badge {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+    justify-content: center;
+    padding: 10px 12px;
+  }
+  .hero-float-text {
+    white-space: normal;
+    text-align: center;
   }
   .topbar-call span {
     display: none;
